@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabor Definido — Delivery Online</title>
+  <style>
+    :root {
+      --bg: #fff7e6;
+      --card: #fffbe6;
+      --text: #5a3e00;
+      --muted: #8c6a00;
+      --pri: #fbbf24;
+      --pri-dark: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.12);
+      --hover-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container { max-width: 600px; margin: 2rem auto; padding: 1rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover { box-shadow: var(--hover-shadow); }
+
+    h1 {
+      color: var(--pri-dark);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    label { display: block; margin-top: 1rem; font-weight: bold; color: var(--text); }
+
+    select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--pri);
+      margin-top: 0.3rem;
+      font-size: 1rem;
+      background: #fff;
+      transition: border-color 0.3s ease;
+    }
+
+    select:focus, textarea:focus { border-color: var(--pri-dark); outline: none; }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-pri {
+      background-color: var(--pri);
+      color: #000;
+    }
+
+    .btn-pri:hover {
+      background-color: var(--pri-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--pri);
+      background: transparent;
+      color: var(--pri-dark);
+      margin-top: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--pri);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Sabor Definido — Delivery</h1>
+
+      <label>Escolha o tipo de Marmitex:</label>
+      <button class="btn btn-secondary" onclick="selecionar('normal')">Marmitex Normal</button>
+      <button class="btn btn-secondary" onclick="selecionar('churrasco')">Marmitex de Churrasco</button>
+
+      <div id="opcoesDiv" style="display:none;">
+        <label>Bebidas:</label>
+        <select id="bebida">
+          <option value="Refrigerante Lata">Refrigerante Lata</option>
+          <option value="Suco Natural 300ml">Suco Natural 300ml</option>
+          <option value="Água 500ml">Água 500ml</option>
+        </select>
+
+        <label>Acompanhamentos:</label>
+        <select id="acompanhamento">
+          <option value="Arroz, feijão, salada">Arroz, feijão, salada</option>
+          <option value="Arroz, feijão tropeiro">Arroz, feijão tropeiro</option>
+          <option value="Arroz, macarrão, salada">Arroz, macarrão, salada</option>
+          <option value="Arroz, feijão, batata">Arroz, feijão, batata</option>
+        </select>
+
+        <label>Observações:</label>
+        <textarea id="observacoes" placeholder="Ex: sem salada, mais arroz..."></textarea>
+
+        <button class="btn btn-pri" onclick="enviarPedido()">Enviar Pedido pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let tipoSelecionado = '';
+
+    function selecionar(tipo) {
+      tipoSelecionado = tipo;
+      document.getElementById('opcoesDiv').style.display = 'block';
+    }
+
+    function enviarPedido() {
+      if (!tipoSelecionado) {
+        alert('Escolha o tipo de Marmitex antes de enviar.');
+        return;
+      }
+      const bebida = document.getElementById('bebida').value;
+      const acompanhamento = document.getElementById('acompanhamento').value;
+      const obs = document.getElementById('observacoes').value.trim() || 'Nenhuma';
+      const numero = '5562982175859';
+
+      const texto = `Olá, gostaria de pedir um Marmitex ${tipoSelecionado === 'normal' ? 'Normal' : 'de Churrasco'}.\n` +
+                    `Bebida: ${bebida}\nAcompanhamento: ${acompanhamento}\nObservações: ${obs}`;
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
